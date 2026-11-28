@@ -10,23 +10,23 @@ class DuckdbOtlp < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.9.0/duckdb-otlp-v0.9.0-darwin-arm64.tar.gz"
-      sha256 "4783ee2053d1b2d2b7788b50692024ea0a1acdf9cfa943a99ed8ca29dcfb0052"
+      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.10.0/duckdb-otlp-v0.10.0-darwin-arm64.tar.gz"
+      sha256 "21b635538061a5089cfaae0240253be7443f6ae89b8a5da7d04eb4e987e80c16"
     end
     on_intel do
-      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.9.0/duckdb-otlp-v0.9.0-darwin-amd64.tar.gz"
-      sha256 "df63e71bce1726bb848723b44fd4a0b389071adc162885de2d1301e1675965e5"
+      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.10.0/duckdb-otlp-v0.10.0-darwin-amd64.tar.gz"
+      sha256 "3b183f3ff5cbee98701f2c6274102e2656603065850b004b71b5d4f920e964fa"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.9.0/duckdb-otlp-v0.9.0-linux-arm64.tar.gz"
-      sha256 "a0adb7fbd3d78d5f8795578e36513983710f057acb7a9ab31c2501adec266f46"
+      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.10.0/duckdb-otlp-v0.10.0-linux-arm64.tar.gz"
+      sha256 "6dc84681d69fb534351966e2bc1d24ee13b545fbb302cd7c3aa3f11d44dd2906"
     end
     on_intel do
-      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.9.0/duckdb-otlp-v0.9.0-linux-amd64.tar.gz"
-      sha256 "c8848d4979c7c4a120495811312db7fe9cda087cf365eb01bc524d578371f82a"
+      url "https://github.com/smithclay/duckdb-otlp/releases/download/v0.10.0/duckdb-otlp-v0.10.0-linux-amd64.tar.gz"
+      sha256 "df84e08a9774dd106da5c11847544090babff6e992bc961f90b002ebb06c6ef2"
     end
   end
 
