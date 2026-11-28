@@ -103,17 +103,21 @@ jobs:
       - run: brew style smithclay/tap/duckdb-otlp
       - run: brew audit --strict --online smithclay/tap/duckdb-otlp
 
-      - name: Service block renders
+      - name: Verify the detected version and service block
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
           set -euo pipefail
           brew info --json=v2 smithclay/tap/duckdb-otlp | python3 -c '
           import json, sys
-          service = json.load(sys.stdin)["formulae"][0].get("service")
+          formula = json.load(sys.stdin)["formulae"][0]
+          assert formula["versions"]["stable"] == sys.argv[1], formula["versions"]
+          service = formula.get("service")
           assert service, "formula lost its service block"
           assert service["run"][1] == "serve", service["run"]
           assert service["keep_alive"] == {"always": True}, service["keep_alive"]
           print(json.dumps(service, indent=2))
-          '
+          ' "$VERSION"
 
       - run: brew install --formula smithclay/tap/duckdb-otlp
       - run: brew test smithclay/tap/duckdb-otlp
@@ -133,14 +137,14 @@ jobs:
           name: formula
           path: Formula
 
-      - name: Push to main
+      - name: Push the formula update
         env:
           VERSION: ${{ needs.check.outputs.version }}
           TAG: ${{ needs.check.outputs.tag }}
         run: |
           set -euo pipefail
           if git diff --quiet -- Formula/duckdb-otlp.rb; then
-            echo "formula already at ${VERSION} on main; nothing to push"
+            echo "formula already at ${VERSION}; nothing to push"
             exit 0
           fi
           git config user.name "github-actions[bot]"
