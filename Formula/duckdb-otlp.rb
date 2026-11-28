@@ -1,10 +1,6 @@
 class DuckdbOtlp < Formula
   desc "Stream, store, and query OpenTelemetry (OTLP) data in DuckDB"
   homepage "https://smithclay.github.io/duckdb-otlp/"
-  # Explicit because the release asset names end in the architecture: brew scans
-  # the last number in `...-linux-amd64.tar.gz`, so without this every release is
-  # version "64" and `brew upgrade` never sees a newer one.
-  version "0.9.0"
   license "MIT"
 
   livecheck do
